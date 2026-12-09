@@ -58,6 +58,13 @@ echo "version: $VERSION (build $BUILD_NUMBER), tag $TAG"
 [[ -f "$NOTES" ]] ||
   die "release notes missing: release-notes/$TAG.md (copy the previous version's file and edit it)"
 echo "release notes: release-notes/$TAG.md"
+# Download links must point at this version, e.g. .../download/v1.2.3/wireless-remote-1.2.3-...
+stale_links="$(grep -oE "releases/download/[^)/[:space:]]+/[^)[:space:]]+" "$NOTES" |
+  grep -vE "^releases/download/$TAG/$APP_NAME-$VERSION-|^releases/download/$TAG/SHA256SUMS\.txt$" || true)"
+if [[ -n "$stale_links" ]]; then
+  warn "release notes link to files of another version (copied from an older release?):"
+  echo "$stale_links" | sed 's/^/  /' >&2
+fi
 
 [[ -f "$KEY_PROPS" ]] ||
   die "app/android/key.properties missing: release builds must be signed with your release key (see RELEASING.md)"

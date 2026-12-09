@@ -25,11 +25,14 @@ The script builds and checks; publishing is done by hand.
    - The number after `+` must **always increase**, or Android refuses the
      update.
 2. **Write the release notes:** copy the previous file in `release-notes/`
-   to `release-notes/v<version>.md` and edit it. Update the version in the
-   APK file names too.
+   to `release-notes/v<version>.md` and edit it. The download links contain
+   the version twice (`/v0.1.0/` and `-0.1.0-`), so replace every old version
+   number:
    ```bash
    cp release-notes/v0.1.0.md release-notes/v0.2.0.md
+   sed -i 's/0\.1\.0/0.2.0/g' release-notes/v0.2.0.md
    ```
+   `tool/release.sh` warns if the notes still link to another version.
 3. **Build:**
    ```bash
    tool/release.sh
