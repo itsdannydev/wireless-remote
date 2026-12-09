@@ -1,3 +1,5 @@
+<img src="app/assets/icon/icon.png" alt="" width="96" align="right">
+
 # Wireless Remote
 
 Control your PC from your phone over Bluetooth: touchpad, typing with the
