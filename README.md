@@ -12,6 +12,10 @@ wireless-remote/
 │   ├── android/         Native Kotlin: RFCOMM socket + volume-key capture
 │   └── pc_agent/        Python agent that runs on the PC
 ├── hardware/            (future) ESP32 build
+├── release-notes/       Notes for each GitHub release (v0.1.0.md, ...)
+├── tool/release.sh      Builds the signed APKs for a release (see RELEASING.md)
+├── RELEASING.md         How to make a release
+├── LICENSE              MIT
 └── README.md
 ```
 
@@ -149,12 +153,21 @@ GNOME/KDE settings) works too.
 
 ### 3. Phone app (Android)
 
+Download an APK from the
+[latest release](https://github.com/itsdannydev/wireless-remote/releases):
+`arm64-v8a` for most phones, or `universal` if unsure. Install it (allow
+installing from unknown sources).
+
+Or build it yourself:
+
 ```bash
 cd app
 flutter run            # phone connected via USB debugging
 # or
-flutter build apk --release && adb install build/app/outputs/flutter-apk/app-release.apk
+flutter build apk --debug && adb install build/app/outputs/flutter-apk/app-debug.apk
 ```
+
+(Release builds need the signing key; see [RELEASING.md](RELEASING.md).)
 
 Open the app, allow the Bluetooth permission, and tap your PC in the list.
 

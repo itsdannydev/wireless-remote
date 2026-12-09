@@ -37,6 +37,9 @@ hardware/**/managed_components/
 hardware/**/sdkconfig.old
 hardware/**/.vscode/
 
+# ---- Release builds (tool/release.sh output; attach to GitHub releases) ----
+apks-for-upload/
+
 # ---- Logs ----
 *.log
 
