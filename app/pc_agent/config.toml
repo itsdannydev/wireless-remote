@@ -1,0 +1,79 @@
+# Wireless Remote PC agent configuration.
+#
+# Copy to ~/.config/wireless-remote/config.toml to customise it (that file wins
+# if it exists). Script changes are picked up when you pull-to-refresh the
+# Scripts tab in the app; no restart needed.
+
+# Name shown in the app (default: hostname)
+# name = "My PC"
+
+# Optional PIN. If set, the app must send the same PIN (App > Settings > PIN).
+# Bluetooth pairing already restricts access to paired phones; this is an
+# extra layer.
+pin = ""
+
+# Bluetooth RFCOMM channel (1-30). The phone finds it automatically; change it
+# only if another service already uses 22 (restart the agent afterwards).
+channel = 22
+
+# Volume / brightness change per button press, in percent.
+volume_step = 5
+brightness_step = 5
+
+# Backlight device in /sys/class/backlight to control (empty = pick automatically).
+# Without a backlight (desktop PC), external monitors are used via `ddcutil` if installed.
+backlight = ""
+
+# Let the phone add, edit and delete its own scripts (Scripts tab > +).
+# They are stored in ~/.config/wireless-remote/custom_scripts.json and run as
+# your user, so anyone who can connect (a paired phone + PIN) can run any
+# command. Set to false to allow only the scripts listed below.
+allow_custom_scripts = true
+
+# Scripts defined here are read-only on the phone: it only sends the id.
+#
+# Fields:
+#   id          unique id (required)
+#   name        label shown in the app (required)
+#   command     shell command, run in your home directory (required)
+#   description shown under the name
+#   confirm     ask "are you sure?" on the phone first (default false)
+#   detach      start and don't wait, for GUI apps (default false)
+#   timeout     seconds before a non-detached script is killed (default 30)
+#   group       section in the app (default: "Scripts"); "Power" scripts
+#               are shown in their own section at the bottom
+
+[[scripts]]
+id = "uptime"
+name = "Uptime"
+description = "Shows output on the phone"
+command = "uptime && free -h"
+
+[[scripts]]
+id = "browser"
+name = "Open browser"
+command = "xdg-open https://www.youtube.com"
+detach = true
+
+# ---- Power section: always asks for confirmation on the phone ----
+
+[[scripts]]
+id = "lock"
+name = "Lock screen"
+command = "loginctl lock-session"
+group = "Power"
+confirm = true
+
+[[scripts]]
+id = "suspend"
+name = "Suspend"
+command = "systemctl suspend"
+group = "Power"
+confirm = true
+
+[[scripts]]
+id = "shutdown"
+name = "Shut down"
+command = "systemctl poweroff"
+group = "Power"
+confirm = true
